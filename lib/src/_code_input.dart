@@ -94,6 +94,14 @@ class _CodeInputController extends ChangeNotifier implements DeltaTextInputClien
   void connectionClosed() {
   }
 
+  // Local patch for Flutter 3.44.0: TextInputClient gained onFocusReceived,
+  // which this class must implement (it `implements` the interface, so it
+  // does not inherit the SDK default body). Upstream fix: reqable/re-editor
+  // PR #105 / issue #111. Remove this override once a fixed re_editor is
+  // published and the path override is dropped.
+  @override
+  bool onFocusReceived() => false;
+
   @override
   AutofillScope? get currentAutofillScope => null;
 
